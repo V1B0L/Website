@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>📚KhmerLearning</title>
+  <style>
+    :root{
+      --bg:#000000; --card:#ffffff; --muted:#292929; --accent:#ffffff; --glass: rgba(71, 64, 204, 0.08);
+      --radius:16px; --max-w:1100px;
+      --shadow: 0 6px 20px rgba(16,24,40,0.08);
+      --gap:20px;
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; margin:0; background:linear-gradient(180deg,#4f46e5 0%, #f3f4f6 100%); color:#111827}
+    .container{max-width:var(--max-w); margin:0 auto; padding:28px;}
+
+    /* NAV */
+    header{display:flex; align-items:center; justify-content:space-between; gap:12px}
+    .brand{display:flex; align-items:center; gap:12px}
+    .logo{background:var(--accent); color:black; font-weight:700; padding:10px 14px; border-radius:10px}
+    nav a{margin-right:14px; color:var(--muted); text-decoration:none; font-weight:600}
+    .cta{display:flex; gap:10px}
+    .btn{padding:9px 14px; border-radius:10px; border:1px solid transparent; cursor:pointer; font-weight:600}
+    .btn.ghost{background:transparent; border-color:transparent}
+    .btn.primary{background:var(--accent); color:black}
+
+    /* HERO */
+    .hero{display:grid; grid-template-columns:1fr 420px; gap:30px; align-items:center; margin-top:30px}
+    .hero h1{font-size:40px; line-height:1.02; margin:0}
+    .hero p{color:var(--muted); margin-top:12px}
+    .search{display:flex; margin-top:18px}
+    .search input{flex:1;padding:12px 14px;border-radius:12px 0 0 12px;border:1px solid #000000; outline:none}
+    .search button{padding:12px 16px;border-radius:0 12px 12px 0;border:1px solid var(--accent); background:var(--accent); color:rgb(0, 0, 0); font-weight:700}
+
+    .featured{background:var(--card); padding:18px; border-radius:14px; box-shadow:var(--shadow)}
+    .book-row{display:flex; gap:12px; align-items:center}
+    .cover{width:64px; height:88px; background:linear-gradient(135deg,#eef2ff,#e0e7ff); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:28px}
+
+    /* CARDS */
+    main{margin-top:36px}
+    .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px}
+    .card{background:var(--card); border-radius:14px; padding:14px; box-shadow:var(--shadow);}
+    .card .cover-large{height:160px; border-radius:10px; background:linear-gradient(180deg,#f8fafc,#eef2ff); display:flex; align-items:center; justify-content:center; font-size:40px}
+    .meta{margin-top:10px}
+    .meta h3{margin:0; font-size:16px}
+    .meta p{margin:6px 0 0; color:var(--muted); font-size:13px}
+    .meta .bottom{display:flex; justify-content:space-between; align-items:center; margin-top:10px; color:var(--muted); font-weight:600}
+
+    /* STATS */
+    .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:28px}
+    .stat{background:var(--glass); padding:16px; border-radius:12px; text-align:center}
+    .stat strong{display:block; font-size:20px}
+    .subscribe{margin-top:28px; background:var(--card); padding:18px; border-radius:12px; display:flex; justify-content:space-between; align-items:center; gap:12px; box-shadow:var(--shadow)}
+    .subscribe input{flex:1;padding:12px;border-radius:10px;border:1px solid #6d28d9}
+
+    footer{margin-top:40px; padding:26px 0; color:var(--muted)}
+
+    /* responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr;}
+      .stats{grid-template-columns:repeat(2,1fr)}
+      header{flex-direction:column; align-items:flex-start}
+      .cta{margin-top:8px}
+    }
+    @media (max-width:480px){
+      .grid{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+      .stats{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">📚 KhmerLearning</div>
+        <nav>
+          <a href="#new">New</a>
+          <a href="#popular">Popular</a>
+          <a href="#top">Top Rated</a>
+        </nav>
+      </div>
+      <div class="cta">
+        <button class="btn ghost">Log in</button>
+        <button class="btn primary">Sign up</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h1>Discover your next great read</h1>
+        <p>Explore thousands of books, curated recommendations, and build your personal library. Fast search, beautiful lists.</p>
+        <div class="search" role="search">
+          <input type="search" placeholder="Search books, authors, ISBN..." aria-label="Search books">
+          <button>Search</button>
+        </div>
+
+        <div style="display:flex; gap:10px; margin-top:16px">
+          <button class="btn">New Releases</button>
+          <button class="btn">Popular</button>
+          <button class="btn">Top Rated</button>
+        </div>
+
+        <div style="margin-top:18px; color:var(--muted); font-size:13px">📍 Phnom Penh · ✉ hello@bookverse.com</div>
+      </div>
+
+      <aside class="featured">
+        <h4 style="margin:0 0 10px 0">Featured books</h4>
+        <ul style="list-style:none; padding:0; margin:0; display:grid; gap:12px">
+          <li class="book-row">
+            <div class="cover">📚</div>
+            <div style="flex:1">
+              <div style="font-weight:700">The Midnight Library</div>
+              <div style="color:var(--muted); font-size:13px">Matt Haig</div>
+            </div>
+            <div style="color:var(--muted); font-weight:700">⭐ 4.6</div>
+          </li>
+
+          <li class="book-row">
+            <div class="cover">📘</div>
+            <div style="flex:1">
+              <div style="font-weight:700">Project Hail Mary</div>
+              <div style="color:var(--muted); font-size:13px">Andy Weir</div>
+            </div>
+            <div style="color:var(--muted); font-weight:700">⭐ 4.7</div>
+          </li>
+
+          <li class="book-row">
+            <div class="cover">📗</div>
+            <div style="flex:1">
+              <div style="font-weight:700">Atomic Habits</div>
+              <div style="color:var(--muted); font-size:13px">James Clear</div>
+            </div>
+            <div style="color:var(--muted); font-weight:700">⭐ 4.5</div>
+          </li>
+        </ul>
+      </aside>
+    </section>
+
+    <main>
+      <section id="popular">
+        <h2 style="margin:0 0 12px 0">Popular books</h2>
+        <div class="grid">
+          <!-- 8 cards -->
+          <article class="card">
+            <div class="cover-large">
+  <img src="./img/images.png" alt="…" class="cover-large">
+</div>
+
+            <div class="meta">
+              <h3>UX/UI Design</h3>
+              <p>Author Name</p>
+              <div class="bottom"><div>⭐ 4.5</div><button class="btn" style="background:transparent;border:1px solid #e6e7eb">Add</button></div>
+            </div>
+          </article>
+
+          <article class="card">
+           <div class="cover-large">
+  <img src="./img/images (1).png" alt="…" class="cover-large">
+</div>
+
+            <div class="meta">
+              <h3>GIT Version Control</h3>
+              <p>Author Name</p>
+              <div class="bottom"><div>⭐ 4.4</div><button class="btn" style="background:transparent;border:1px solid #e6e7eb">Add</button></div>
+            </div>
+          </article>
+
+          <article class="card">
+           <div style="width:190px; height:160px; overflow:hidden; border-radius:10px;">
+  <img src="./img/download (1).png" 
+       alt="Book cover" 
+       style="width:100%; height:100%; object-fit:cover; display:block;">
+</div>
+
+
+            <div class="meta">
+              <h3>JAVA Programming</h3>
+              <p>Author Name</p>
+              <div class="bottom"><div>⭐ 4.2</div><button class="btn" style="background:transparent;border:1px solid #e6e7eb">Add</button></div>
+            </div>
+          </article>
+
+          <article class="card">
+          <div style="width: 190px; height:190px; overflow:hidden; border-radius:10px;">
+  <img src="./img/download.jpg" 
+       alt="Book cover" 
+       style="width:100%; height:100%; object-fit:cover; display:block;">
+</div>
+
+            <div class="meta">
+              <h3>Web Design</h3>
+              <p>Author Name</p>
+              <div class="bottom"><div>⭐ 4.6</div><button class="btn" style="background:transparent;border:1px solid #e6e7eb">Add</button></div>
+            </div>
+          </article>
+
+          <article class="card">
+           <div style="width:190px; height:160px; overflow:hidden; border-radius:10px;">
+  <img src="./img/download (1).jpg" 
+       alt="Book cover" 
+       style="width:100%; height:100%; object-fit:cover; display:block;">
+</div>
+
+            <div class="meta">
+              <h3>Project Management</h3>
+              <p>Author Name</p>
+              <div class="bottom"><div>⭐ 4.1</div><button class="btn" style="background:transparent;border:1px solid #e6e7eb">Add</button></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div style="width:160px; height:160px; overflow:hidden; border-radius:10px;">
+  <img src="./img/images (2).png" 
+       alt="Book cover" 
+       style="width:100%; height:100%; object-fit:cover; display:block;">
+</div>
+
+            <div class="meta">
+              <h3>Next.JS with TypeScript</h3>
+              <p>Author Name</p>
+              <div class="bottom"><div>⭐ 4.0</div><button class="btn" style="background:transparent;border:1px solid #e6e7eb">Add</button></div>
+            </div>
+          </article>
+
+          <article class="card">
+          <div style="width:190px; height:160px; overflow:hidden; border-radius:10px;">
+  <img src="./img/images (1).jpg" 
+       alt="Book cover" 
+       style="width:100%; height:100%; object-fit:cover; display:block;">
+</div>
+
+            <div class="meta">
+              <h3>Web Devement</h3>
+              <p>Author Name</p>
+              <div class="bottom"><div>⭐ 4.3</div><button class="btn" style="background:transparent;border:1px solid #e6e7eb">Add</button></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div style="width:190px; height:160px; overflow:hidden; border-radius:10px;">
+  <img src="./img/images (2).jpg" 
+       alt="Book cover" 
+       style="width:100%; height:100%; object-fit:cover; display:block;">
+</div>
+
+            <div class="meta">
+              <h3>Hacker</h3>
+              <p>Author Name</p>
+              <div class="bottom"><div>⭐ 4.7</div><button class="btn" style="background:transparent;border:1px solid #e6e7eb">Add</button></div>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="stats">
+          <div class="stat"><strong>50,000+</strong><span>Books</span></div>
+          <div class="stat"><strong>25,000+</strong><span>Readers</span></div>
+          <div class="stat"><strong>100,000+</strong><span>Lists</span></div>
+          <div class="stat"><strong>500,000+</strong><span>Reviews</span></div>
+        </div>
+
+        <div class="subscribe">
+          <div style="flex:1">
+            <strong>Stay updated with BookVerse</strong>
+            <div style="color:var(--muted); font-size:13px">Get book recommendations, tips, and curated lists in your inbox.</div>
+          </div>
+          <form style="display:flex; gap:8px; width:420px; max-width:100%" onsubmit="event.preventDefault(); alert('Subscribed!')">
+            <input type="email" placeholder="Your email" required>
+            <button class="btn primary">Subscribe</button>
+          </form>
+        </div>
+
+      </section>
+    </main>
+
+    <footer>
+      <div style="display:flex; justify-content:space-between; gap:20px; align-items:flex-start; flex-wrap:wrap">
+        <div>
+          <div style="font-weight:800; color:var(--accent);">📚 KhmerLearning</div>
+          <div style="margin-top:8px; color:var(--muted); font-size:13px">Your destination for discovering, tracking and enjoying books.</div>
+          <div style="margin-top:10px; font-size:12px; color:var(--muted)">© 2025 📚 KhmerLearning</div>
+        </div>
+        <div style="display:flex; gap:40px; color:var(--muted);">
+          <div>
+            <div style="font-weight:700; margin-bottom:6px">Explore</div>
+            <div>New Releases</div>
+            <div>Popular</div>
+            <div>Top Rated</div>
+          </div>
+          <div>
+            <div style="font-weight:700; margin-bottom:6px">Support</div>
+            <div>Help</div>
+            <div>Contact</div>
+            <div>FAQ</div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+</body>
+</html>
